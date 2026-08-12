@@ -10,5 +10,5 @@ type Artifact struct {
 }
 
 func Changed(value Artifact, lastTime time.Time, lastVersion uint64) bool {
-	return value.Modified.After(lastTime)
+	return value.Modified.After(lastTime) || (value.Modified.Equal(lastTime) && value.Version > lastVersion)
 }
